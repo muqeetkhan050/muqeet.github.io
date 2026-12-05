@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Token strategies for AI agents: cutting cost by 50–80% — Muqeet</title>
+<meta name="description" content="Token costs are a hidden tax on AI agent development. Three techniques for cutting context bloat — semantic compression, retrieval, and moving state to SQLite." />
+<style>
+:root{
+  --bg:#F4EEE4;--bg-2:#EEE7DA;--panel:#FBF8F2;--panel-2:#F1EADD;
+  --line:rgba(28,24,19,.12);--line-strong:rgba(28,24,19,.22);
+  --ink:#1C1813;--ink-dim:#4C443A;--muted:#867A6B;
+  --clay:#B4562F;--clay-soft:#c56c44;--clay-deep:#8A3F21;--on-clay:#FCF8F3;
+  --radius:14px;--pad:clamp(20px,5vw,64px);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  box-sizing:border-box;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1A1612;--bg-2:#211C17;--panel:#25201A;--panel-2:#2E2720;
+  --line:rgba(244,238,228,.12);--line-strong:rgba(244,238,228,.24);
+  --ink:#F4EEE4;--ink-dim:#CFC5B6;--muted:#9C8F7E;
+  --clay:#D0784F;--clay-soft:#DC8B64;--clay-deep:#E9A07C;--on-clay:#1A1612;
+}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom:1px solid var(--line)}
+.nav__in{max-width:780px;margin:0 auto;padding-inline:var(--pad);display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--serif);font-size:19px;letter-spacing:-.02em}
+.back{font-family:var(--mono);font-size:13px;color:var(--ink-dim);letter-spacing:.02em}
+.back:hover{color:var(--clay)}
+
+.article{max-width:680px;margin:0 auto;padding:clamp(48px,8vw,96px) var(--pad) clamp(64px,10vw,120px)}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.title{font-family:var(--serif);font-size:clamp(32px,5vw,50px);letter-spacing:-.025em;line-height:1.08;margin:0 0 18px;color:var(--ink)}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--ink-dim);line-height:1.6;margin:0 0 48px;font-family:var(--serif);font-style:italic}
+
+.body h2{font-family:var(--serif);font-size:clamp(24px,3.2vw,30px);margin:56px 0 16px;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
+.body h3{font-family:var(--sans);font-size:17px;font-weight:600;margin:28px 0 10px;color:var(--ink);letter-spacing:0}
+.body p{color:var(--ink-dim);margin:0 0 20px}
+.body b, .body strong{color:var(--ink);font-weight:600}
+.body ol{color:var(--ink-dim);padding-left:24px;margin:0 0 20px}
+.body ol li{margin-bottom:8px}
+.body pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;overflow-x:auto;font-family:var(--mono);font-size:14px;color:var(--ink);margin:0 0 22px;line-height:1.6}
+.body code{font-family:var(--mono)}
+.body blockquote{margin:0 0 20px;padding:14px 20px;border-left:3px solid var(--clay);background:var(--panel);border-radius:0 8px 8px 0;color:var(--ink-dim);font-style:italic}
+
+.endcap{margin-top:72px;padding-top:32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.endcap a{color:var(--clay)}
+.endcap a:hover{color:var(--clay-deep)}
+
+.foot{border-top:1px solid var(--line);padding-block:40px;background:var(--bg-2);text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="../index.html"><b>muqeet</b></a>
+    <a class="back" href="../index.html#writing">← All articles</a>
+  </div>
+</header>
+
+<article class="article">
+  <div class="meta">Dec 4, 2026 · 6 min read</div>
+  <h1 class="title">Token strategies for AI agents: cutting cost by 50–80%.</h1>
+  <p class="lede">Token costs are a hidden tax on AI agent development. You build an AI agent, deploy it, and find API costs grow over time — sometimes 3–5× more than you expected. Most of the time, the core problem is context bloat.</p>
+
+  <div class="body">
+    <p>Every turn, every tool call result, every log line stuffed back into the prompt adds tokens. Multiply that by hundreds or thousands of agent runs per day, and you're burning money on tokens that do almost nothing to improve output quality.</p>
+
+    <h2>Where the tokens really go</h2>
+    <p>Before jumping to solutions, it helps to see where the token burn actually comes from.</p>
+    <p><b>System prompt.</b> Developers add instructions over time without removing old ones, growing system prompts from 500 tokens to 5,000.</p>
+    <p><b>Tool call outputs.</b> When an agent queries an API, runs a web search, or reads a file, the raw output gets appended to context. A single web search result can be 2,000–8,000 tokens of HTML-stripped text.</p>
+    <p><b>Conversation history.</b> Multi-turn agents keep the full message history in context. After 10 turns, this alone can be 15,000+ tokens.</p>
+    <p>At GPT-4o pricing (~$2.50 per million input tokens), a single agent run with 30,000 input tokens costs $0.075. At 10,000 runs per day, that's $750/day — $22,500/month — for input tokens alone. These numbers scale fast.</p>
+
+    <h2>Technique 1 — Long-context semantic compression</h2>
+    <p>Semantic compression means summarising or condensing context before it enters the prompt, while preserving its meaning.</p>
+    <h3>How it works</h3>
+    <p>Instead of passing raw tool outputs or conversation history verbatim, you run them through a fast, cheap model (like GPT-4o Mini or Claude Haiku) to produce a compressed summary. The compressed version carries the essential information at a fraction of the token cost.</p>
+    <p>For example, a 3,000-token web search result describing a company's pricing page can often be reduced to a 200-token summary:</p>
+    <blockquote>&ldquo;Company X offers three tiers: Starter ($29/mo, 5 users), Pro ($99/mo, 25 users), Enterprise (custom pricing). All plans include SSO. Free trial available.&rdquo;</blockquote>
+    <h3>Implementation note</h3>
+    <p>Use a tiered approach: compress only what exceeds a threshold (e.g. tool outputs over 1,000 tokens). Small outputs don't need the compression overhead — the compression call itself costs tokens, so the math only works above a certain size.</p>
+
+    <h2>Technique 2 — Retrieval-based token compression (RTK)</h2>
+    <p>Retrieval-based token compression — sometimes called RTK — replaces large static knowledge bases in the system prompt with a dynamic retrieval layer. Instead of loading everything the agent might need up front, you fetch only what's relevant to the current query.</p>
+    <h3>The problem it solves</h3>
+    <p>Agents often include large reference documents in system prompts — product catalogs, policy documents, FAQ content. A 50-page policy document is 25,000–40,000 tokens. If your agent only needs three paragraphs for any given query, you're wasting 99% of those tokens on every single call.</p>
+    <h3>How RTK works</h3>
+    <ol>
+      <li>Chunk and embed the reference documents offline.</li>
+      <li>At query time, embed the user's message (or a reformulation of it).</li>
+      <li>Retrieve the top-k most relevant chunks via vector similarity search.</li>
+      <li>Inject only those chunks — typically 300–800 tokens — into the prompt.</li>
+    </ol>
+    <p>That replaces a 30,000-token static context with a 500-token dynamic one — a 98%+ reduction for knowledge retrieval tasks.</p>
+
+    <h2>Technique 3 — Logs and state to SQLite, not the prompt</h2>
+    <p>The most common and fixable source of token waste is logging agent activity in the context window. Developers often add the agent's recent logs, activity, or errors to the prompt so the agent can &ldquo;remember&rdquo; what it's done. This compounds rapidly.</p>
+    <p>Move all logging, intermediate state, and action history to a persistent store — SQLite is a practical choice for most setups. The agent writes to and reads from this store via tool calls, fetching only what's relevant for the current decision.</p>
+    <p>For example, instead of including the last 20 tool call results in the prompt, the agent stores them in a SQLite table and queries for specific records when needed:</p>
+    <pre><code>SELECT result
+FROM tool_calls
+WHERE session_id = ?
+  AND tool_name = 'web_search'
+ORDER BY created_at DESC
+LIMIT 3;</code></pre>
+    <p>The agent retrieves 300 tokens of relevant data rather than carrying 6,000 tokens of raw history.</p>
+    <h3>What this enables</h3>
+    <p>Beyond cost savings, externalising state allows agents to run longer without hitting context limits, supports better debugging (logs are queryable), and makes agent behaviour auditable without relying on the model's in-context memory.</p>
+  </div>
+
+  <div class="endcap">
+    <span>— Muqeet</span>
+    <a href="../index.html#writing">← Back to articles</a>
+  </div>
+</article>
+
+<footer class="foot">
+  © 2026 Muqeet · Build in silence · Arrive loud
+</footer>
+
+</body>
+</html>
