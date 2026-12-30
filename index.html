@@ -100,9 +100,9 @@ h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;line-height:1.03;lett
 .varrow--prev{left:-8px}.varrow--next{right:-8px}
 @media(max-width:640px){.varrow{display:none}}
 
-.tcard{flex:0 0 clamp(300px,82vw,360px);scroll-snap-align:start;display:flex;flex-direction:column;padding:16px 18px 14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);transition:transform .3s,box-shadow .3s,border-color .3s;min-height:200px}
+.tcard{flex:0 0 clamp(300px,82vw,360px);scroll-snap-align:start;display:flex;flex-direction:column;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--panel);transition:transform .3s,box-shadow .3s,border-color .3s;min-height:200px}
 .tcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px var(--shadow);border-color:var(--line-strong)}
-.tcard__head{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.tcard__head{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
 .tcard__avatar{width:44px;height:44px;border-radius:999px;object-fit:cover;flex-shrink:0;background:var(--panel-2);border:1px solid var(--line)}
 .tcard__meta{flex:1;min-width:0;line-height:1.2}
 .tcard__name{font-weight:600;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:4px}
@@ -110,9 +110,6 @@ h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;line-height:1.03;lett
 .tcard__x{width:20px;height:20px;color:var(--ink-dim);opacity:.65;flex-shrink:0}
 .tcard:hover .tcard__x{color:var(--clay);opacity:1}
 .tcard__body{font-size:15px;line-height:1.48;color:var(--ink);letter-spacing:-.005em;flex:1}
-.tcard__engage{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);gap:4px}
-.tcard__eng{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px}
-.tcard__eng svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 .bigstats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .bigstats div{background:var(--bg);padding:34px 26px}
@@ -313,9 +310,9 @@ h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;line-height:1.03;lett
         <div class="pcard__tags"><span class="tag">In progress</span><span class="tag">Python</span><span class="tag">PyMuPDF</span><span class="tag">Claude API</span><span class="tag">React</span></div>
       </a>
       <a class="pcard" href="#" target="_blank" rel="noopener">
-        <div class="pcard__top"><h3>[Project Two]</h3><span class="pcard__arrow">↗</span></div>
-        <p>[One line on what it does and who it's for.]</p>
-        <div class="pcard__tags"><span class="tag">Live</span><span class="tag">React</span></div>
+        <div class="pcard__top"><h3>Orbit</h3><span class="pcard__arrow">↗</span></div>
+        <p>Agent orchestration platform with tools, a full Git-based CI/CD pipeline with automated checks on every change, and Langfuse-backed evals so every prompt and model tweak is measured before it ships.</p>
+        <div class="pcard__tags"><span class="tag">Live</span><span class="tag">Agents</span><span class="tag">Langfuse</span><span class="tag">CI/CD</span><span class="tag">Python</span></div>
       </a>
       <a class="pcard" href="#" target="_blank" rel="noopener">
         <div class="pcard__top"><h3>[Project Three]</h3><span class="pcard__arrow">↗</span></div>
@@ -413,26 +410,26 @@ const VIDEOS = [
 
 // Swap each `text` with a real tweet when you post it, and set `href` to the tweet's URL.
 const TWEETS = [
-  {text:"Spent the morning explaining why Docker matters. Short answer: your laptop is not production.", when:"2d", reply:"4", rt:"6", like:"58", views:"1.2K"},
-  {text:"RAG isn't 'ask AI about your PDFs'. It's: chunk → embed → store → retrieve → rerank → generate. Skip the rerank and your answers get worse at scale.", when:"3d", reply:"12", rt:"34", like:"187", views:"4.3K"},
-  {text:"An embedding is a list of ~1500 numbers that represents meaning. Two texts with similar meaning get similar numbers. That's the whole trick.", when:"4d", reply:"7", rt:"18", like:"121", views:"2.8K"},
-  {text:"Postgres + pgvector handles everything a vector DB does, until you have 10M+ vectors. Save yourself a bill.", when:"5d", reply:"9", rt:"22", like:"144", views:"3.1K"},
-  {text:"Background jobs 101: if it takes longer than a request timeout, it doesn't belong in the request. Queue it.", when:"6d", reply:"3", rt:"8", like:"72", views:"1.6K"},
-  {text:"Chunking strategy matters more than embedding model choice. Fight me.", when:"1w", reply:"28", rt:"14", like:"203", views:"5.7K"},
-  {text:"The eval harness is the product. Your model is just a dial you turn.", when:"1w", reply:"6", rt:"11", like:"96", views:"2.2K"},
-  {text:"Working on something new — an AI layer that watches your whole SaaS stack and answers 'where is X?'. Demo's working.", when:"1w", reply:"15", rt:"9", like:"88", views:"2.0K"},
-  {text:"Hot take: every RAG product at <1000 docs is the same product. The real moat is in the connectors.", when:"2w", reply:"18", rt:"24", like:"176", views:"4.9K"},
-  {text:"Cohere Rerank is the single biggest quality win in RAG. Add it to every retrieval pipeline. Your future self thanks you.", when:"2w", reply:"5", rt:"16", like:"112", views:"2.7K"},
-  {text:"Idempotency is the skill that separates senior engineers from junior ones. If you don't know why, we need to talk.", when:"2w", reply:"21", rt:"29", like:"234", views:"6.1K"},
-  {text:"Row-level security in Postgres is the right way to isolate SaaS tenants. Nobody teaches this. Please learn it.", when:"3w", reply:"8", rt:"19", like:"141", views:"3.4K"},
-  {text:"FastAPI's auto-generated /docs page is the closest a framework has come to magic in ten years.", when:"3w", reply:"4", rt:"13", like:"108", views:"2.5K"},
-  {text:"Spent 3 days debugging a retrieval bug. Chunks were 2000 tokens. Model context was 1024. Always log the obvious stuff first.", when:"3w", reply:"11", rt:"7", like:"79", views:"1.8K"},
-  {text:"Haiku for categorisation, Sonnet for reasoning. Mixing models by task cut my API bill ~70%.", when:"4w", reply:"6", rt:"15", like:"124", views:"2.9K"},
-  {text:"Observability > tests when you're still figuring out the problem. Instrument first.", when:"4w", reply:"9", rt:"10", like:"87", views:"1.9K"},
-  {text:"If you can't explain your prompt in a one-line comment, your prompt is doing too much.", when:"1mo", reply:"7", rt:"12", like:"95", views:"2.1K"},
-  {text:"Shipping a new AI side project this month. Will share progress here — follow if that sounds interesting.", when:"1mo", reply:"3", rt:"5", like:"48", views:"1.1K"},
-  {text:"Multi-tenancy is the ONE architectural decision you can't change later. Get it right on day one.", when:"1mo", reply:"14", rt:"21", like:"163", views:"3.8K"},
-  {text:"Boring tech beats clever tech. Postgres before a vector DB. Plain Python before an agent framework.", when:"1mo", reply:"19", rt:"26", like:"211", views:"5.4K"},
+  {text:"Spent the morning explaining why Docker matters. Short answer: your laptop is not production.", when:"2d"},
+  {text:"RAG isn't 'ask AI about your PDFs'. It's: chunk → embed → store → retrieve → rerank → generate. Skip the rerank and your answers get worse at scale.", when:"3d"},
+  {text:"An embedding is a list of ~1500 numbers that represents meaning. Two texts with similar meaning get similar numbers. That's the whole trick.", when:"4d"},
+  {text:"Postgres + pgvector handles everything a vector DB does, until you have 10M+ vectors. Save yourself a bill.", when:"5d"},
+  {text:"Background jobs 101: if it takes longer than a request timeout, it doesn't belong in the request. Queue it.", when:"6d"},
+  {text:"Chunking strategy matters more than embedding model choice. Fight me.", when:"1w"},
+  {text:"The eval harness is the product. Your model is just a dial you turn.", when:"1w"},
+  {text:"Working on something new — an AI layer that watches your whole SaaS stack and answers 'where is X?'. Demo's working.", when:"1w"},
+  {text:"Hot take: every RAG product at <1000 docs is the same product. The real moat is in the connectors.", when:"2w"},
+  {text:"Cohere Rerank is the single biggest quality win in RAG. Add it to every retrieval pipeline. Your future self thanks you.", when:"2w"},
+  {text:"Idempotency is the skill that separates senior engineers from junior ones. If you don't know why, we need to talk.", when:"2w"},
+  {text:"Row-level security in Postgres is the right way to isolate SaaS tenants. Nobody teaches this. Please learn it.", when:"3w"},
+  {text:"FastAPI's auto-generated /docs page is the closest a framework has come to magic in ten years.", when:"3w"},
+  {text:"Spent 3 days debugging a retrieval bug. Chunks were 2000 tokens. Model context was 1024. Always log the obvious stuff first.", when:"3w"},
+  {text:"Haiku for categorisation, Sonnet for reasoning. Mixing models by task cut my API bill ~70%.", when:"4w"},
+  {text:"Observability > tests when you're still figuring out the problem. Instrument first.", when:"4w"},
+  {text:"If you can't explain your prompt in a one-line comment, your prompt is doing too much.", when:"1mo"},
+  {text:"Shipping a new AI side project this month. Will share progress here — follow if that sounds interesting.", when:"1mo"},
+  {text:"Multi-tenancy is the ONE architectural decision you can't change later. Get it right on day one.", when:"1mo"},
+  {text:"Boring tech beats clever tech. Postgres before a vector DB. Plain Python before an agent framework.", when:"1mo"},
 ];
 
 const menuBtn=document.getElementById('menuBtn'),navlinks=document.getElementById('navlinks');
@@ -459,10 +456,6 @@ const t=document.getElementById('marqTrack');t.innerHTML+=t.innerHTML;
   const track=document.getElementById('ttrack');if(!track)return;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const xIcon='<svg class="tcard__x" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
-  const iReply='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>';
-  const iRt='<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
-  const iLike='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
-  const iViews='<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="20" x2="4" y2="14"/><line x1="10" y1="20" x2="10" y2="10"/><line x1="16" y1="20" x2="16" y2="4"/></svg>';
   const avatar='https://github.com/muqeetkhan050.png?size=120';
   track.innerHTML=TWEETS.map(t=>{
     return '<a class="tcard" href="https://x.com/muqeet_archive" target="_blank" rel="noopener">'+
@@ -472,13 +465,7 @@ const t=document.getElementById('marqTrack');t.innerHTML+=t.innerHTML;
           '<div class="tcard__handle">@muqeet_archive · '+esc(t.when)+'</div></div>'+
         xIcon+
       '</div>'+
-      '<div class="tcard__body">'+esc(t.text)+'</div>'+
-      '<div class="tcard__engage">'+
-        '<span class="tcard__eng">'+iReply+'<span>'+esc(t.reply||'')+'</span></span>'+
-        '<span class="tcard__eng">'+iRt+'<span>'+esc(t.rt||'')+'</span></span>'+
-        '<span class="tcard__eng">'+iLike+'<span>'+esc(t.like||'')+'</span></span>'+
-        '<span class="tcard__eng">'+iViews+'<span>'+esc(t.views||'')+'</span></span>'+
-      '</div></a>';
+      '<div class="tcard__body">'+esc(t.text)+'</div></a>';
   }).join('');
   const step=()=>{const c=track.querySelector('.tcard');return c?c.getBoundingClientRect().width+20:320;};
   document.getElementById('tPrev').addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
